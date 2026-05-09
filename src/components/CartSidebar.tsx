@@ -1,5 +1,4 @@
 import { useNavigate } from 'react-router-dom';
-import { X, Plus, Minus, Trash2, ShoppingBag, ArrowRight } from 'lucide-react';
 import { useCartStore, selectCartTotal, selectCartCount } from '../store/cartStore';
 import { formatCurrency } from '../utils/helpers';
 
@@ -40,7 +39,9 @@ export default function CartSidebar() {
         <div className="flex items-center justify-between p-5 border-b border-gray-100">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 bg-amber-50 rounded-xl flex items-center justify-center">
-              <ShoppingBag className="w-5 h-5 text-amber-600" />
+              <svg className="w-5 h-5 text-amber-600 fill-none stroke-current stroke-2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>
+              </svg>
             </div>
             <div>
               <h2 className="font-bold text-gray-900">Your Cart</h2>
@@ -53,7 +54,9 @@ export default function CartSidebar() {
             onClick={closeCart}
             className="p-2 hover:bg-gray-100 rounded-xl transition-colors"
           >
-            <X className="w-5 h-5 text-gray-500" />
+            <svg className="w-5 h-5 text-gray-500 fill-none stroke-current stroke-2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M18 6 6 18"/><path d="M6 6l12 12"/>
+            </svg>
           </button>
         </div>
 
@@ -62,11 +65,13 @@ export default function CartSidebar() {
           {items.length === 0 ? (
             <div className="flex flex-col items-center justify-center h-full text-center">
               <div className="w-20 h-20 bg-gray-50 rounded-2xl flex items-center justify-center mb-4">
-                <ShoppingBag className="w-8 h-8 text-gray-300" />
+                <svg className="w-8 h-8 text-gray-300 fill-none stroke-current stroke-2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/>
+                </svg>
               </div>
               <p className="text-gray-500 font-medium">Your cart is empty</p>
               <p className="text-sm text-gray-400 mt-1">
-                Add some shoes to get started!
+                Add some products to get started!
               </p>
               <button
                 onClick={() => {
@@ -86,8 +91,8 @@ export default function CartSidebar() {
               >
                 <div className="w-20 h-20 rounded-xl overflow-hidden bg-white flex-shrink-0">
                   <img
-                    src={item.shoe.image}
-                    alt={item.shoe.name}
+                    src={item.product.image}
+                    alt={item.product.name}
                     className="w-full h-full object-cover"
                     onError={(e) => {
                       (e.target as HTMLImageElement).style.display = 'none';
@@ -96,13 +101,13 @@ export default function CartSidebar() {
                 </div>
                 <div className="flex-1 min-w-0">
                   <h3 className="font-semibold text-gray-900 text-sm truncate">
-                    {item.shoe.name}
+                    {item.product.name}
                   </h3>
                   <p className="text-xs text-gray-500 mt-0.5">
-                    Size UK {item.size}
+                    Size: {item.size}
                   </p>
                   <p className="font-bold text-amber-600 text-sm mt-1">
-                    {formatCurrency(item.shoe.price)}
+                    {formatCurrency(item.product.price)}
                   </p>
 
                   <div className="flex items-center justify-between mt-2">
@@ -113,7 +118,9 @@ export default function CartSidebar() {
                         }
                         className="p-1.5 hover:bg-gray-50 rounded-l-lg transition-colors"
                       >
-                        <Minus className="w-3 h-3 text-gray-500" />
+                        <svg className="w-3 h-3 text-gray-500 fill-none stroke-current stroke-2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round">
+                          <path d="M5 12h14"/>
+                        </svg>
                       </button>
                       <span className="text-sm font-semibold text-gray-900 w-6 text-center">
                         {item.quantity}
@@ -124,7 +131,9 @@ export default function CartSidebar() {
                         }
                         className="p-1.5 hover:bg-gray-50 rounded-r-lg transition-colors"
                       >
-                        <Plus className="w-3 h-3 text-gray-500" />
+                        <svg className="w-3 h-3 text-gray-500 fill-none stroke-current stroke-2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round">
+                          <path d="M12 5v14M5 12h14"/>
+                        </svg>
                       </button>
                     </div>
 
@@ -132,7 +141,9 @@ export default function CartSidebar() {
                       onClick={() => removeItem(item.id)}
                       className="p-1.5 text-red-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition-colors"
                     >
-                      <Trash2 className="w-4 h-4" />
+                      <svg className="w-4 h-4 fill-none stroke-current stroke-2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M3 6h18m-2 0v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6m3 0V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2M10 11v6M14 11v6"/>
+                      </svg>
                     </button>
                   </div>
                 </div>
@@ -170,7 +181,9 @@ export default function CartSidebar() {
               className="w-full py-3.5 bg-gray-900 text-white rounded-xl font-bold text-sm hover:bg-amber-600 transition-all hover:shadow-lg hover:shadow-amber-500/30 flex items-center justify-center gap-2 active:scale-[0.98]"
             >
               Proceed to Checkout
-              <ArrowRight className="w-4 h-4" />
+              <svg className="w-4 h-4 fill-none stroke-current stroke-2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
             </button>
           </div>
         )}

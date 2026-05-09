@@ -1,80 +1,83 @@
 import { Link } from 'react-router-dom';
-import { ArrowRight, Sparkles } from 'lucide-react';
+
+// Custom SVG Icon Components
+const ArrowRight = (p: any) => (
+  <svg className={p.className || "w-5 h-5"} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
+    <path d="M5 12h14M12 5l7 7-7 7"/>
+  </svg>
+);
+
+const Sparkles = (p: any) => (
+  <svg className={p.className || "w-5 h-5"} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
+    <path d="m12 3 1.912 5.813a2 2 0 0 0 1.275 1.275L21 12l-5.813 1.912a2 2 0 0 0-1.275 1.275L12 21l-1.912-5.813a2 2 0 0 0-1.275-1.275L3 12l5.813-1.912a2 2 0 0 0 1.275-1.275L12 3Z"/>
+    <path d="M5 3v4"/><path d="M19 17v4"/><path d="M3 5h4"/><path d="M17 19h4"/>
+  </svg>
+);
 
 export default function HeroBanner() {
   return (
-    <section className="relative min-h-[85vh] flex items-center overflow-hidden">
-      {/* Background Image */}
-      <div className="absolute inset-0">
-        <img
-          src="/images/hero-banner.jpg"
-          alt="Dness Apparels Collection"
-          className="w-full h-full object-cover"
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/60 to-black/30" />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
-      </div>
+    <section className="relative pt-32 pb-16 lg:pt-48 lg:pb-32 overflow-hidden bg-white">
+      {/* Animated background blobs */}
+      <div className="absolute top-0 right-0 -translate-y-1/4 translate-x-1/4 w-[600px] h-[600px] bg-amber-400/10 rounded-full blur-[120px] animate-pulse" />
+      <div className="absolute bottom-0 left-0 translate-y-1/4 -translate-x-1/4 w-[600px] h-[600px] bg-orange-400/10 rounded-full blur-[120px] animate-pulse delay-700" />
 
-      {/* Floating decorative elements */}
-      <div className="absolute top-20 right-20 w-72 h-72 bg-amber-500/10 rounded-full blur-3xl animate-pulse hidden lg:block" />
-      <div className="absolute bottom-20 right-40 w-48 h-48 bg-orange-500/10 rounded-full blur-3xl animate-pulse hidden lg:block" />
-
-      {/* Content */}
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-        <div className="max-w-2xl">
-          <div className="inline-flex items-center gap-2 px-4 py-2 bg-amber-500/20 backdrop-blur-sm border border-amber-500/30 rounded-full mb-6">
-            <Sparkles className="w-4 h-4 text-amber-400" />
-            <span className="text-amber-300 text-sm font-medium tracking-wide">
-              Premium Footwear Collection 2025
-            </span>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <div className="flex flex-col items-center text-center">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-amber-50 border border-amber-100 text-amber-700 text-xs font-bold uppercase tracking-widest mb-8 animate-[fadeIn_0.6s_ease-out]">
+            <Sparkles className="w-3.5 h-3.5" />
+            New Arrivals are Here
           </div>
 
-          <h1 className="text-4xl sm:text-5xl md:text-7xl font-black text-white leading-[1.1] mb-6 tracking-tight">
-            Step Into
-            <br />
-            <span className="bg-gradient-to-r from-amber-400 to-orange-400 bg-clip-text text-transparent">
-              Your Style
+          <h1 className="text-5xl sm:text-7xl lg:text-8xl font-black text-gray-900 tracking-tight leading-[0.9] mb-8 animate-[slideUp_0.8s_ease-out]">
+            PREMIUM <br />
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-500 via-orange-600 to-amber-600">
+              APPARELS
             </span>
           </h1>
 
-          <p className="text-lg sm:text-xl text-gray-300 mb-10 max-w-lg leading-relaxed">
-            Discover our curated collection of premium shoes for men and women.
-            From sneakers to heels, find your perfect pair at unbeatable prices.
+          <p className="max-w-2xl text-gray-500 text-lg sm:text-xl leading-relaxed mb-12 animate-[fadeIn_1s_ease-out_0.4s_both]">
+            Discover our curated collection of luxury shoes, watches, and premium bags. 
+            Directly from us to you, with personalized service via WhatsApp.
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-4">
+          <div className="flex flex-col sm:flex-row items-center gap-4 animate-[fadeIn_1.2s_ease-out_0.6s_both]">
             <Link
               to="/shop"
-              className="inline-flex items-center justify-center gap-2.5 bg-amber-500 hover:bg-amber-400 text-black px-8 py-4 rounded-2xl font-bold text-base transition-all duration-300 hover:shadow-xl hover:shadow-amber-500/30 active:scale-[0.98] group"
+              className="w-full sm:w-auto px-10 py-4.5 bg-gray-900 text-white rounded-2xl font-bold text-base hover:bg-amber-600 transition-all duration-300 hover:shadow-2xl hover:shadow-amber-500/30 flex items-center justify-center gap-2 group"
             >
-              Shop Now
-              <ArrowRight className="w-5 h-5 group-hover:translate-x-0.5 transition-transform" />
+              Shop Collection
+              <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
             </Link>
-
-            <Link
-              to="/shop?gender=Women"
-              className="inline-flex items-center justify-center gap-2 bg-white/10 backdrop-blur-sm hover:bg-white/20 text-white border border-white/20 px-8 py-4 rounded-2xl font-bold text-base transition-all duration-300"
+            <a
+              href="https://wa.me/2348012345678"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full sm:w-auto px-10 py-4.5 bg-white text-gray-900 border border-gray-200 rounded-2xl font-bold text-base hover:border-amber-400 hover:text-amber-600 transition-all duration-300 flex items-center justify-center gap-2"
             >
-              Women's Collection
-            </Link>
+              Order on WhatsApp
+            </a>
           </div>
 
           {/* Stats */}
-          <div className="flex gap-8 mt-14">
-            {[
-              { num: '200+', label: 'Products' },
-              { num: '5K+', label: 'Happy Customers' },
-              { num: '4.9★', label: 'Rating' },
-            ].map((stat) => (
-              <div key={stat.label}>
-                <p className="text-2xl sm:text-3xl font-black text-white">
-                  {stat.num}
-                </p>
-                <p className="text-xs sm:text-sm text-gray-400 font-medium mt-0.5">
-                  {stat.label}
-                </p>
-              </div>
-            ))}
+          <div className="grid grid-cols-3 gap-8 sm:gap-16 mt-20 pt-10 border-t border-gray-100 animate-[fadeIn_1.4s_ease-out_0.8s_both]">
+            <div>
+              <p className="text-3xl font-black text-gray-900">500+</p>
+              <p className="text-gray-400 text-xs font-bold uppercase tracking-wider mt-1">
+                Products
+              </p>
+            </div>
+            <div>
+              <p className="text-3xl font-black text-gray-900">10k+</p>
+              <p className="text-gray-400 text-xs font-bold uppercase tracking-wider mt-1">
+                Customers
+              </p>
+            </div>
+            <div>
+              <p className="text-3xl font-black text-gray-900">24/7</p>
+              <p className="text-gray-400 text-xs font-bold uppercase tracking-wider mt-1">
+                Support
+              </p>
+            </div>
           </div>
         </div>
       </div>

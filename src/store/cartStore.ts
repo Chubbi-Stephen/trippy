@@ -1,11 +1,11 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import { CartItem, Shoe } from '../types';
+import { CartItem, Product } from '../types';
 
 interface CartState {
   items: CartItem[];
   isOpen: boolean;
-  addItem: (shoe: Shoe, size: number) => void;
+  addItem: (product: Product, size: string) => void;
   removeItem: (id: string) => void;
   updateQuantity: (id: string, quantity: number) => void;
   clearCart: () => void;
@@ -20,8 +20,8 @@ export const useCartStore = create<CartState>()(
       items: [],
       isOpen: false,
 
-      addItem: (shoe: Shoe, size: number) => {
-        const id = `${shoe.id}-${size}`;
+      addItem: (product: Product, size: string) => {
+        const id = `${product.id}-${size}`;
         const existing = get().items.find((item) => item.id === id);
         if (existing) {
           set({
@@ -33,7 +33,7 @@ export const useCartStore = create<CartState>()(
           });
         } else {
           set({
-            items: [...get().items, { id, shoe, size, quantity: 1 }],
+            items: [...get().items, { id, product, size, quantity: 1 }],
           });
         }
       },
@@ -68,7 +68,7 @@ export const useCartStore = create<CartState>()(
 
 // Helper selectors
 export const selectCartTotal = (state: CartState) =>
-  state.items.reduce((sum, item) => sum + item.shoe.price * item.quantity, 0);
+  state.items.reduce((sum, item) => sum + item.product.price * item.quantity, 0);
 
 export const selectCartCount = (state: CartState) =>
   state.items.reduce((sum, item) => sum + item.quantity, 0);

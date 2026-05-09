@@ -1,15 +1,15 @@
-export type ShoeCategory = 'Sneakers' | 'Heels' | 'Loafers' | 'Boots' | 'Sandals';
+export type Category = 'Sneakers' | 'Heels' | 'Loafers' | 'Boots' | 'Sandals' | 'Watches' | 'Bags' | 'Accessories';
 export type Gender = 'Men' | 'Women' | 'Unisex';
 
-export interface Shoe {
+export interface Product {
   id: string;
   name: string;
   brand: string;
   description: string;
   price: number;
   image: string;
-  sizes: number[];
-  category: ShoeCategory;
+  sizes: string[];
+  category: Category;
   gender: Gender;
   featured: boolean;
   inStock: boolean;
@@ -17,8 +17,8 @@ export interface Shoe {
 
 export interface CartItem {
   id: string;
-  shoe: Shoe;
-  size: number;
+  product: Product;
+  size: string;
   quantity: number;
 }
 
@@ -33,6 +33,8 @@ export interface AppConfig {
   whatsappNumber: string;
   paystackPublicKey: string;
   storeName: string;
+  cloudinaryCloudName?: string;
+  cloudinaryUploadPreset?: string;
 }
 
 export interface Order {

@@ -1,18 +1,32 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Search, SlidersHorizontal, X, Package } from 'lucide-react';
-import ShoeCard from '../components/ShoeCard';
+import ProductCard from '../components/ProductCard';
 import { useProductStore } from '../store/productStore';
-import { ShoeCategory, Gender } from '../types';
+import { Category, Gender } from '../types';
+
+// Custom SVG Icon Components
+const IconProps = ({ className = "w-5 h-5", children }: any) => (
+  <svg className={className} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
+    {children}
+  </svg>
+);
+
+const Search = (p: any) => <IconProps {...p}><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></IconProps>;
+const SlidersHorizontal = (p: any) => <IconProps {...p}><line x1="21" y1="4" x2="14" y2="4"/><line x1="10" y1="4" x2="3" y2="4"/><line x1="21" y1="12" x2="12" y2="12"/><line x1="8" y1="12" x2="3" y2="12"/><line x1="21" y1="20" x2="16" y2="20"/><line x1="12" y1="20" x2="3" y2="20"/><line x1="14" y1="2" x2="14" y2="6"/><line x1="8" y1="10" x2="8" y2="14"/><line x1="16" y1="18" x2="16" y2="22"/></IconProps>;
+const X = (p: any) => <IconProps {...p}><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></IconProps>;
+const Package = (p: any) => <IconProps {...p}><line x1="16.5" y1="9.4" x2="7.5" y2="4.21"/><polyline points="21 16 12 21 3 16"/><polyline points="3 7 12 12 21 7"/><line x1="12" y1="22.08" x2="12" y2="12"/></IconProps>;
 
 const genderFilters: (Gender | 'All')[] = ['All', 'Men', 'Women', 'Unisex'];
-const categoryFilters: (ShoeCategory | 'All')[] = [
+const categoryFilters: (Category | 'All')[] = [
   'All',
   'Sneakers',
   'Boots',
   'Loafers',
   'Heels',
   'Sandals',
+  'Watches',
+  'Bags',
+  'Accessories',
 ];
 
 const sortOptions = [
@@ -23,13 +37,13 @@ const sortOptions = [
 ];
 
 export default function ShopPage() {
-  const shoes = useProductStore((s) => s.shoes);
+  const products = useProductStore((s) => s.products);
   const initializeData = useProductStore((s) => s.initializeData);
   const [searchParams, setSearchParams] = useSearchParams();
 
   const [search, setSearch] = useState('');
   const [activeGender, setActiveGender] = useState<Gender | 'All'>('All');
-  const [activeCategory, setActiveCategory] = useState<ShoeCategory | 'All'>(
+  const [activeCategory, setActiveCategory] = useState<Category | 'All'>(
     'All'
   );
   const [sortBy, setSortBy] = useState('default');
@@ -46,13 +60,13 @@ export default function ShopPage() {
     if (g && genderFilters.includes(g as Gender)) {
       setActiveGender(g as Gender);
     }
-    if (c && categoryFilters.includes(c as ShoeCategory)) {
-      setActiveCategory(c as ShoeCategory);
+    if (c && categoryFilters.includes(c as Category)) {
+      setActiveCategory(c as Category);
     }
   }, [searchParams]);
 
-  const filteredShoes = useMemo(() => {
-    let result = shoes;
+  const filteredProducts = useMemo(() => {
+    let result = products;
 
     if (search.trim()) {
       const q = search.toLowerCase();
@@ -86,7 +100,7 @@ export default function ShopPage() {
     }
 
     return result;
-  }, [shoes, search, activeGender, activeCategory, sortBy]);
+  }, [products, search, activeGender, activeCategory, sortBy]);
 
   const clearFilters = () => {
     setSearch('');
@@ -108,10 +122,10 @@ export default function ShopPage() {
       <div className="bg-white border-b border-gray-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
           <h1 className="text-3xl sm:text-4xl font-black text-gray-900 tracking-tight">
-            Shop All Shoes
+            Shop All Apparels
           </h1>
           <p className="text-gray-500 mt-2">
-            {filteredShoes.length} {filteredShoes.length === 1 ? 'product' : 'products'} available
+            {filteredProducts.length} {filteredProducts.length === 1 ? 'product' : 'products'} available
           </p>
         </div>
       </div>
@@ -126,7 +140,7 @@ export default function ShopPage() {
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search shoes..."
+              placeholder="Search products..."
               className="w-full pl-10 pr-4 py-3 bg-white border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-amber-500/20 focus:border-amber-400 transition-all"
             />
             {search && (
@@ -247,13 +261,13 @@ export default function ShopPage() {
 
           {/* Products Grid */}
           <div className="flex-1">
-            {filteredShoes.length === 0 ? (
+            {filteredProducts.length === 0 ? (
               <div className="flex flex-col items-center justify-center py-24 text-center">
                 <div className="w-20 h-20 bg-gray-100 rounded-2xl flex items-center justify-center mb-4">
                   <Package className="w-8 h-8 text-gray-300" />
                 </div>
                 <h3 className="text-lg font-bold text-gray-900 mb-1">
-                  No shoes found
+                  No products found
                 </h3>
                 <p className="text-gray-500 text-sm mb-6">
                   Try adjusting your filters or search term
@@ -267,8 +281,8 @@ export default function ShopPage() {
               </div>
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-6">
-                {filteredShoes.map((shoe) => (
-                  <ShoeCard key={shoe.id} shoe={shoe} />
+                {filteredProducts.map((product) => (
+                  <ProductCard key={product.id} product={product} />
                 ))}
               </div>
             )}

@@ -16,11 +16,11 @@ export function generateWhatsAppMessage(
   message += `Name: ${customer.fullName}\n`;
   message += `Phone: ${customer.phone}\n`;
   message += `Address: ${customer.address}\n\n`;
-  message += `👟 Order Summary\n\n`;
+  message += `📦 Order Summary\n\n`;
 
   items.forEach((item) => {
-    const itemTotal = item.shoe.price * item.quantity;
-    message += `${item.shoe.name} – Size UK ${item.size} – Qty: ${item.quantity} – ${formatCurrency(item.shoe.price)}`;
+    const itemTotal = item.product.price * item.quantity;
+    message += `${item.product.name} – Size: ${item.size} – Qty: ${item.quantity} – ${formatCurrency(item.product.price)}`;
     if (item.quantity > 1) {
       message += ` each (${formatCurrency(itemTotal)})`;
     }
