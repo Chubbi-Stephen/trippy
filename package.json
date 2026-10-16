@@ -1,5 +1,5 @@
 {
-  "name": "react-vite-tailwind",
+  "name": "trippy",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -10,7 +10,7 @@
   },
   "dependencies": {
     "clsx": "2.1.1",
-    "lucide-react": "^1.14.0",
+    "lucide-react": "^0.470.0",
     "react": "19.2.3",
     "react-dom": "19.2.3",
     "react-hot-toast": "^2.6.0",

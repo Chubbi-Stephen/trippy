@@ -1,11 +1,12 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import { CartItem, Product } from '../types';
+import { getEffectivePrice } from '../utils/helpers';
 
 interface CartState {
   items: CartItem[];
   isOpen: boolean;
-  addItem: (product: Product, size: string) => void;
+  addItem: (product: Product) => void;
   removeItem: (id: string) => void;
   updateQuantity: (id: string, quantity: number) => void;
   clearCart: () => void;
@@ -20,8 +21,9 @@ export const useCartStore = create<CartState>()(
       items: [],
       isOpen: false,
 
-      addItem: (product: Product, size: string) => {
-        const id = `${product.id}-${size}`;
+      addItem: (product: Product) => {
+        // Art pieces don't have size variants — cart key is just product.id
+        const id = product.id;
         const existing = get().items.find((item) => item.id === id);
         if (existing) {
           set({
@@ -33,7 +35,7 @@ export const useCartStore = create<CartState>()(
           });
         } else {
           set({
-            items: [...get().items, { id, product, size, quantity: 1 }],
+            items: [...get().items, { id, product, quantity: 1 }],
           });
         }
       },
@@ -60,15 +62,18 @@ export const useCartStore = create<CartState>()(
       closeCart: () => set({ isOpen: false }),
     }),
     {
-      name: 'dness-cart',
+      name: 'trippy-cart',
       partialize: (state) => ({ items: state.items }),
     }
   )
 );
 
-// Helper selectors
+// Helper selectors — use effective (discount-aware) price for totals
 export const selectCartTotal = (state: CartState) =>
-  state.items.reduce((sum, item) => sum + item.product.price * item.quantity, 0);
+  state.items.reduce(
+    (sum, item) => sum + getEffectivePrice(item.product) * item.quantity,
+    0
+  );
 
 export const selectCartCount = (state: CartState) =>
   state.items.reduce((sum, item) => sum + item.quantity, 0);

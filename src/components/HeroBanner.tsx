@@ -1,86 +1,147 @@
-import { Link } from 'react-router-dom';
-
-// Custom SVG Icon Components
-const ArrowRight = (p: any) => (
-  <svg className={p.className || "w-5 h-5"} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
-    <path d="M5 12h14M12 5l7 7-7 7"/>
-  </svg>
-);
-
-const Sparkles = (p: any) => (
-  <svg className={p.className || "w-5 h-5"} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24">
-    <path d="m12 3 1.912 5.813a2 2 0 0 0 1.275 1.275L21 12l-5.813 1.912a2 2 0 0 0-1.275 1.275L12 21l-1.912-5.813a2 2 0 0 0-1.275-1.275L3 12l5.813-1.912a2 2 0 0 0 1.275-1.275L12 3Z"/>
-    <path d="M5 3v4"/><path d="M19 17v4"/><path d="M3 5h4"/><path d="M17 19h4"/>
-  </svg>
-);
+import { ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
 
 export default function HeroBanner() {
-  return (
-    <section className="relative pt-32 pb-16 lg:pt-48 lg:pb-32 overflow-hidden bg-white">
-      {/* Animated background blobs */}
-      <div className="absolute top-0 right-0 -translate-y-1/4 translate-x-1/4 w-[600px] h-[600px] bg-amber-400/10 rounded-full blur-[120px] animate-pulse" />
-      <div className="absolute bottom-0 left-0 translate-y-1/4 -translate-x-1/4 w-[600px] h-[600px] bg-orange-400/10 rounded-full blur-[120px] animate-pulse delay-700" />
+	return (
+		<section
+			className="relative min-h-screen flex flex-col justify-end overflow-hidden"
+			style={{ background: "var(--ink)" }}
+		>
+			{/* Full-bleed background image with dark wash */}
+			<div className="absolute inset-0">
+				<img
+					src="/images/bg.jpg"
+					alt="Trippy — art in context"
+					className="w-full h-full object-cover opacity-96"
+					style={{ transition: "opacity 1.2s ease" }}
+					decoding="async"
+				/>
+				{/* Gradient lift at bottom for text legibility */}
+				<div
+					className="absolute inset-0"
+					style={{
+						background:
+							"linear-gradient(to top, var(--ink) 10%, transparent 72%)",
+					}}
+				/>
+			</div>
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-        <div className="flex flex-col items-center text-center">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-amber-50 border border-amber-100 text-amber-700 text-xs font-bold uppercase tracking-widest mb-8 animate-[fadeIn_0.6s_ease-out]">
-            <Sparkles className="w-3.5 h-3.5" />
-            New Arrivals are Here
-          </div>
+			{/* Content — pinned to bottom left, editorial */}
+			<div className="relative z-10 max-w-7xl mx-auto w-full px-5 sm:px-8 lg:px-12 pb-16 lg:pb-24 pt-32 lg:pt-40">
+				<div className="max-w-2xl">
+					{/* Eyebrow */}
+					{/* <p
+						className="text-xs uppercase tracking-[0.3em] mb-8 animate-fade-up"
+						style={{ color: "var(--ash)", fontFamily: "var(--font-body)" }}
+					>
+						Paintings · Prints · Playground
+					</p> */}
 
-          <h1 className="text-5xl sm:text-7xl lg:text-8xl font-black text-gray-900 tracking-tight leading-[0.9] mb-8 animate-[slideUp_0.8s_ease-out]">
-            PREMIUM <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-500 via-orange-600 to-amber-600">
-              APPARELS
-            </span>
-          </h1>
+					{/* Headline */}
+					<h1
+						className="mb-8 animate-fade-up delay-100"
+						style={{
+							fontFamily: "var(--font-display)",
+							fontWeight: 400,
+							fontSize: "clamp(.7rem, 8vw, 3.7rem)",
+							lineHeight: "0.15",
+							color: "var(--white)",
+							letterSpacing: "-0.02em",
+						}}
+					>
+						The mind behind the helmet.
+					</h1>
 
-          <p className="max-w-2xl text-gray-500 text-lg sm:text-xl leading-relaxed mb-12 animate-[fadeIn_1s_ease-out_0.4s_both]">
-            Discover our curated collection of luxury shoes, watches, and premium bags. 
-            Directly from us to you, with personalized service via WhatsApp.
-          </p>
+					{/* Body */}
+					<p
+						className="mb-6 max-w-md animate-fade-up delay-200"
+						style={{
+							fontFamily: "var(--font-body)",
+							fontWeight: 300,
+							fontSize: "1rem",
+							lineHeight: "1.7",
+							color: "var(--ash)",
+						}}
+					>
+						Original paintings, limited-edition prints, and carefully made
+						objects from the Trippy studio. Each work is singular. Nothing is
+						made in excess.
+					</p>
 
-          <div className="flex flex-col sm:flex-row items-center gap-4 animate-[fadeIn_1.2s_ease-out_0.6s_both]">
-            <Link
-              to="/shop"
-              className="w-full sm:w-auto px-10 py-4.5 bg-gray-900 text-white rounded-2xl font-bold text-base hover:bg-amber-600 transition-all duration-300 hover:shadow-2xl hover:shadow-amber-500/30 flex items-center justify-center gap-2 group"
-            >
-              Shop Collection
-              <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-            </Link>
-            <a
-              href="https://wa.me/2348012345678"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full sm:w-auto px-10 py-4.5 bg-white text-gray-900 border border-gray-200 rounded-2xl font-bold text-base hover:border-amber-400 hover:text-amber-600 transition-all duration-300 flex items-center justify-center gap-2"
-            >
-              Order on WhatsApp
-            </a>
-          </div>
+					{/* CTAs */}
+					<div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 animate-fade-up delay-300">
+						<Link
+							to="/shop"
+							id="hero-shop-btn"
+							className="group inline-flex items-center gap-3 px-8 py-4 text-sm transition-all duration-500 rounded-md"
+							style={{
+								background: "var(--white)",
+								color: "var(--ink)",
+								fontFamily: "var(--font-body)",
+								fontWeight: 500,
+								letterSpacing: "0.04em",
+								borderRadius: "8px",
+								boxShadow: "0 8px 24px -4px rgba(0, 0, 0, 0.4)",
+							}}
+						>
+							View Collection
+							<ArrowRight
+								className="w-4 h-4 transition-transform duration-500 group-hover:translate-x-1"
+								strokeWidth={1.5}
+							/>
+						</Link>
+						<Link
+							to="/shop?category=Paintings"
+							className="inline-flex items-center gap-2 text-sm transition-opacity duration-300 hover:opacity-60"
+							style={{
+								color: "var(--ash-light)",
+								fontFamily: "var(--font-body)",
+								fontWeight: 300,
+								letterSpacing: "0.04em",
+								borderBottom: "1px solid var(--ash-dark)",
+								paddingBottom: "2px",
+							}}
+						>
+							Original Paintings
+						</Link>
+					</div>
+				</div>
+			</div>
 
-          {/* Stats */}
-          <div className="grid grid-cols-3 gap-8 sm:gap-16 mt-20 pt-10 border-t border-gray-100 animate-[fadeIn_1.4s_ease-out_0.8s_both]">
-            <div>
-              <p className="text-3xl font-black text-gray-900">500+</p>
-              <p className="text-gray-400 text-xs font-bold uppercase tracking-wider mt-1">
-                Products
-              </p>
-            </div>
-            <div>
-              <p className="text-3xl font-black text-gray-900">10k+</p>
-              <p className="text-gray-400 text-xs font-bold uppercase tracking-wider mt-1">
-                Customers
-              </p>
-            </div>
-            <div>
-              <p className="text-3xl font-black text-gray-900">24/7</p>
-              <p className="text-gray-400 text-xs font-bold uppercase tracking-wider mt-1">
-                Support
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
+			{/* Stats row — bottom right */}
+			<div className="absolute bottom-8 right-5 sm:right-8 lg:right-12 z-10 hidden sm:flex gap-10 animate-fade-up delay-500">
+				{[
+					{ figure: "3+", label: "Years" },
+					{ figure: "40+", label: "Originals" },
+					{ figure: "150+", label: "Collectors" },
+				].map((s) => (
+					<div key={s.label} className="text-right">
+						<p
+							style={{
+								fontFamily: "var(--font-display)",
+								fontSize: "1.75rem",
+								fontWeight: 300,
+								color: "var(--white)",
+								lineHeight: 1,
+							}}
+						>
+							{s.figure}
+						</p>
+						<p
+							style={{
+								fontFamily: "var(--font-body)",
+								fontSize: "0.65rem",
+								letterSpacing: "0.2em",
+								color: "var(--ash)",
+								textTransform: "uppercase",
+								marginTop: "4px",
+							}}
+						>
+							{s.label}
+						</p>
+					</div>
+				))}
+			</div>
+		</section>
+	);
 }

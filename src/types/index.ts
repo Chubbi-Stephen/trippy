@@ -1,24 +1,31 @@
-export type Category = 'Sneakers' | 'Heels' | 'Loafers' | 'Boots' | 'Sandals' | 'Watches' | 'Bags' | 'Accessories';
-export type Gender = 'Men' | 'Women' | 'Unisex';
+export type Category = 'Paintings' | 'Prints' | 'Playground';
+
+/**
+ * Product status:
+ * - 'now-selling'  → available, full price
+ * - 'discount'     → available at discountPrice (discountPrice must be set)
+ * - 'sold-out'     → not available for purchase
+ */
+export type ProductStatus = 'now-selling' | 'discount' | 'sold-out';
 
 export interface Product {
   id: string;
   name: string;
-  brand: string;
+  artist: string;          // replaces 'brand' — artist or "Trippy" for merch
   description: string;
-  price: number;
+  price: number;           // original / regular price
+  discountPrice?: number;  // effective price when status === 'discount'
   image: string;
-  sizes: string[];
+  medium?: string;         // e.g. "Acrylic on canvas", "Giclee print", "Cotton tee"
+  dimensions?: string;     // e.g. "60 × 80 cm" — optional, mainly for paintings/prints
   category: Category;
-  gender: Gender;
+  status: ProductStatus;
   featured: boolean;
-  inStock: boolean;
 }
 
 export interface CartItem {
-  id: string;
+  id: string;        // = product.id (no size variant)
   product: Product;
-  size: string;
   quantity: number;
 }
 
@@ -31,7 +38,6 @@ export interface CustomerInfo {
 
 export interface AppConfig {
   whatsappNumber: string;
-  paystackPublicKey: string;
   storeName: string;
   cloudinaryCloudName?: string;
   cloudinaryUploadPreset?: string;
@@ -42,7 +48,6 @@ export interface Order {
   items: CartItem[];
   customer: CustomerInfo;
   total: number;
-  status: 'pending' | 'paid';
-  paymentRef?: string;
+  status: 'pending';
   createdAt: string;
 }

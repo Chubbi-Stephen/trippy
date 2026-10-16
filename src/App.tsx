@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { HashRouter, Routes, Route } from 'react-router-dom';
+import { HashRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
@@ -8,85 +8,51 @@ import HomePage from './pages/HomePage';
 import ShopPage from './pages/ShopPage';
 import CheckoutPage from './pages/CheckoutPage';
 import AdminPage from './pages/AdminPage';
+import AboutPage from './pages/AboutPage';
+import CommissionsPage from './pages/CommissionsPage';
 import { useProductStore } from './store/productStore';
 
 function ScrollToTop() {
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, []);
+  const { pathname, search } = useLocation();
+  useEffect(() => { window.scrollTo(0, 0); }, [pathname, search]);
   return null;
 }
 
 export default function App() {
   const initializeData = useProductStore((s) => s.initializeData);
 
-  useEffect(() => {
-    initializeData();
-  }, [initializeData]);
+  useEffect(() => { initializeData(); }, [initializeData]);
 
   return (
     <HashRouter>
-      <div className="min-h-screen flex flex-col bg-white">
+      <div className="grain min-h-screen flex flex-col" style={{ background: 'var(--paper)' }}>
         <Navbar />
         <CartSidebar />
         <main className="flex-1">
           <Routes>
-            <Route
-              path="/"
-              element={
-                <>
-                  <ScrollToTop />
-                  <HomePage />
-                </>
-              }
-            />
-            <Route
-              path="/shop"
-              element={
-                <>
-                  <ScrollToTop />
-                  <ShopPage />
-                </>
-              }
-            />
-            <Route
-              path="/checkout"
-              element={
-                <>
-                  <ScrollToTop />
-                  <CheckoutPage />
-                </>
-              }
-            />
-            <Route
-              path="/admin"
-              element={
-                <>
-                  <ScrollToTop />
-                  <AdminPage />
-                </>
-              }
-            />
+            <Route path="/"            element={<><ScrollToTop /><HomePage /></>} />
+            <Route path="/shop"        element={<><ScrollToTop /><ShopPage /></>} />
+            <Route path="/about"       element={<><ScrollToTop /><AboutPage /></>} />
+            <Route path="/commissions" element={<><ScrollToTop /><CommissionsPage /></>} />
+            <Route path="/checkout"    element={<><ScrollToTop /><CheckoutPage /></>} />
+            <Route path="/admin"       element={<><ScrollToTop /><AdminPage /></>} />
           </Routes>
         </main>
         <Footer />
 
         <Toaster
-          position="top-right"
+          position="bottom-right"
           toastOptions={{
             duration: 3000,
             style: {
-              background: '#1a1a1a',
-              color: '#fff',
-              borderRadius: '12px',
-              fontSize: '14px',
-              fontWeight: '500',
-            },
-            success: {
-              iconTheme: {
-                primary: '#f59e0b',
-                secondary: '#fff',
-              },
+              background: 'var(--ink)',
+              color: 'var(--white)',
+              borderRadius: '0px',
+              fontSize: '12px',
+              fontFamily: 'var(--font-body)',
+              fontWeight: 300,
+              letterSpacing: '0.04em',
+              border: '1px solid var(--ink-mid)',
             },
           }}
         />

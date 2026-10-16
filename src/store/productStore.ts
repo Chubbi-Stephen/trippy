@@ -20,8 +20,7 @@ interface ProductState {
 
 const defaultConfig: AppConfig = {
   whatsappNumber: '+2348012345678',
-  paystackPublicKey: 'pk_test_xxxxxxxxxxxxx',
-  storeName: 'Dness Apparels',
+  storeName: 'Trippy',
   cloudinaryCloudName: '',
   cloudinaryUploadPreset: '',
 };
@@ -62,7 +61,7 @@ export const useProductStore = create<ProductState>()(
       },
     }),
     {
-      name: 'dness-products',
+      name: 'trippy-products',
       partialize: (state) => ({
         products: state.products,
         config: state.config,
